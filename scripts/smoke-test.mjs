@@ -149,6 +149,10 @@ if (successStyle.fontSize < 15 || successStyle.fontWeight < 600) {
 if (await page.locator(".demo-notice").count()) {
   throw new Error("Demo notice should not be displayed");
 }
+await page.screenshot({
+  path: path.join(root, "preview-inquiry-success.png"),
+  fullPage: false
+});
 const formNetworkRequests = postLoadRequests;
 if (formNetworkRequests !== 0) {
   throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
@@ -257,7 +261,7 @@ console.log(
       imagesLoaded: true,
       consoleErrors: consoleErrors.length,
       failedRequests: failedRequests.length,
-      screenshots: ["preview-desktop.png", "preview-detail.png", "preview-inquiry.png", "preview-mobile.png", "preview-mobile-detail.png"]
+      screenshots: ["preview-desktop.png", "preview-detail.png", "preview-inquiry.png", "preview-inquiry-success.png", "preview-mobile.png", "preview-mobile-detail.png"]
     },
     null,
     2
