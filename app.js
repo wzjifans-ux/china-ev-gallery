@@ -33,6 +33,7 @@
   let query = "";
   let selectedModel = null;
   let selectedVariant = null;
+  let inquiryCloseTimer = null;
 
   function hexToRgb(hex) {
     const clean = hex.replace("#", "");
@@ -457,6 +458,7 @@
   }
 
   function openInquiry(model, item) {
+    clearTimeout(inquiryCloseTimer);
     selectedModel = model;
     selectedVariant = item;
     document.getElementById("inquiryModel").textContent = `${brandById.get(model.brandId).name} · ${model.name}`;
@@ -474,6 +476,8 @@
   }
 
   function closeInquiryDialog() {
+    clearTimeout(inquiryCloseTimer);
+    inquiryCloseTimer = null;
     if (typeof inquiryDialog.close === "function" && inquiryDialog.open) {
       inquiryDialog.close();
     } else {
@@ -531,6 +535,7 @@
     nameError.textContent = "";
     phoneError.textContent = "";
     formSuccess.hidden = false;
+    inquiryCloseTimer = window.setTimeout(closeInquiryDialog, 1500);
   });
 
   const heroVisual = document.querySelector(".hero-visual");

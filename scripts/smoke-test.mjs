@@ -126,6 +126,13 @@ if (!phoneError?.includes("有效")) {
 await page.locator("#customerPhone").fill("13800138000");
 await page.locator(".inquiry-submit").click();
 await page.waitForSelector("#formSuccess:not([hidden])");
+const successText = (await page.locator("#formSuccess").textContent())?.trim();
+if (successText !== "提交成功") {
+  throw new Error(`Unexpected success message: ${successText}`);
+}
+if (await page.locator(".demo-notice").count()) {
+  throw new Error("Demo notice should not be displayed");
+}
 await page.screenshot({
   path: path.join(root, "preview-inquiry.png"),
   fullPage: false
@@ -134,7 +141,7 @@ const formNetworkRequests = postLoadRequests;
 if (formNetworkRequests !== 0) {
   throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
 }
-await page.locator("#closeInquiry").click();
+await page.waitForFunction(() => document.getElementById("inquiryDialog")?.open === false);
 await page.locator("#detailBack").click();
 await page.waitForFunction(() => document.getElementById("modelDetail")?.hidden === true);
 

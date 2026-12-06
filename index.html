@@ -213,15 +213,12 @@
   <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="inquiryTitle">
     <form class="inquiry-form" id="inquiryForm" novalidate>
       <button class="dialog-close" id="closeInquiry" type="button" aria-label="关闭咨询表单">×</button>
-      <p class="eyebrow">TRIM ENQUIRY / DEMO</p>
+      <p class="eyebrow">TRIM ENQUIRY</p>
       <h2 id="inquiryTitle">咨询此版本</h2>
       <div class="inquiry-selection">
         <span id="inquiryModel"></span>
         <strong id="inquiryVariant"></strong>
       </div>
-      <p class="demo-notice">
-        当前为网站展示模式：姓名和手机号不会上传、不会保存，销售暂时不会收到信息。
-      </p>
       <label class="form-field">
         <span>客户姓名</span>
         <input id="customerName" name="name" type="text" autocomplete="name" maxlength="20" placeholder="请输入姓名">
@@ -232,9 +229,9 @@
         <input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号">
         <small class="field-error" id="phoneError"></small>
       </label>
-      <button class="inquiry-submit" type="submit">演示提交</button>
+      <button class="inquiry-submit" type="submit">提交咨询</button>
       <p class="form-success" id="formSuccess" aria-live="polite" hidden>
-        演示提交成功。信息未上传或保存，关闭后即会清空。
+        提交成功
       </p>
     </form>
   </dialog>
