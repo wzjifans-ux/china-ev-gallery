@@ -4,6 +4,7 @@
   const brands = window.EV_BRANDS || [];
   const models = window.EV_MODELS || [];
   const brandById = new Map(brands.map((brand) => [brand.id, brand]));
+  const modelById = new Map(models.map((model) => [model.id, model]));
   const marqueRail = document.getElementById("marqueRail");
   const brandFilters = document.getElementById("brandFilters");
   const modelGrid = document.getElementById("modelGrid");
@@ -12,9 +13,26 @@
   const resetFilters = document.getElementById("resetFilters");
   const heroSearch = document.getElementById("hero-search");
   const gallerySearch = document.getElementById("gallery-search");
+  const homeViews = [...document.querySelectorAll("[data-home-view]")];
+  const detailView = document.getElementById("modelDetail");
+  const detailBack = document.getElementById("detailBack");
+  const variantTableWrap = document.getElementById("variantTableWrap");
+  const variantMobileList = document.getElementById("variantMobileList");
+  const inquiryDialog = document.getElementById("inquiryDialog");
+  const inquiryForm = document.getElementById("inquiryForm");
+  const closeInquiry = document.getElementById("closeInquiry");
+  const customerName = document.getElementById("customerName");
+  const customerPhone = document.getElementById("customerPhone");
+  const nameError = document.getElementById("nameError");
+  const phoneError = document.getElementById("phoneError");
+  const formSuccess = document.getElementById("formSuccess");
+  const modelCountMetric = document.getElementById("modelCountMetric");
+  const variantCountMetric = document.getElementById("variantCountMetric");
 
   let activeBrand = "all";
   let query = "";
+  let selectedModel = null;
+  let selectedVariant = null;
 
   function hexToRgb(hex) {
     const clean = hex.replace("#", "");
@@ -22,29 +40,49 @@
     return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
   }
 
+  function normalized(value) {
+    return value.trim().toLocaleLowerCase("zh-CN");
+  }
+
   function setSearchValue(value) {
     heroSearch.value = value;
     gallerySearch.value = value;
   }
 
-  function normalized(value) {
-    return value.trim().toLocaleLowerCase("zh-CN");
+  function formatNumber(value) {
+    if (!Number.isFinite(Number(value))) return "—";
+    return Number(value)
+      .toFixed(2)
+      .replace(/\.00$/, "")
+      .replace(/0$/, "");
+  }
+
+  function priceRange(model) {
+    const prices = model.variants.map((item) => Number(item.price)).filter(Number.isFinite);
+    if (!prices.length) return "价格待核";
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    return min === max
+      ? `${formatNumber(min)} 万`
+      : `${formatNumber(min)}–${formatNumber(max)} 万`;
+  }
+
+  function maxRange(model) {
+    const ranges = model.variants.map((item) => Number(item.range)).filter(Number.isFinite);
+    return ranges.length ? `${Math.max(...ranges)} km` : "—";
   }
 
   function matches(model) {
-    if (activeBrand !== "all" && model.brandId !== activeBrand) {
-      return false;
-    }
-    if (!query) {
-      return true;
-    }
+    if (activeBrand !== "all" && model.brandId !== activeBrand) return false;
+    if (!query) return true;
     const brand = brandById.get(model.brandId);
+    const variantText = model.variants.map((item) => `${item.name} ${item.drive}`).join(" ");
     const haystack = [
       model.name,
-      model.englishName,
       model.bodyType,
       model.energy,
       model.highlight,
+      variantText,
       brand?.name,
       brand?.englishName
     ].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");
@@ -84,9 +122,7 @@
     button.className = "filter-button";
     button.dataset.brand = id;
     button.textContent = label;
-    if (color) {
-      button.style.setProperty("--brand-accent", color);
-    }
+    if (color) button.style.setProperty("--brand-accent", color);
     button.addEventListener("click", () => {
       activeBrand = id;
       renderFilters();
@@ -122,9 +158,17 @@
     article.className = "model-card";
     article.id = `model-${model.id}`;
     article.tabIndex = 0;
-    article.setAttribute("aria-label", `${brand.name} ${model.name}，悬停或聚焦查看价格和车型介绍`);
+    article.setAttribute("role", "link");
+    article.setAttribute("aria-label", `${brand.name} ${model.name}，共 ${model.variants.length} 个版本，点击查看详情`);
     article.style.setProperty("--brand-accent", brand.color);
     article.style.setProperty("--brand-accent-rgb", hexToRgb(brand.color));
+    article.addEventListener("click", () => openDetail(model.id));
+    article.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDetail(model.id);
+      }
+    });
 
     const imageShell = document.createElement("div");
     imageShell.className = "model-image";
@@ -149,11 +193,11 @@
 
     const hoverEyebrow = document.createElement("span");
     hoverEyebrow.className = "hover-eyebrow";
-    hoverEyebrow.textContent = "官方参考价";
+    hoverEyebrow.textContent = "官方指导价";
 
     const hoverPrice = document.createElement("strong");
     hoverPrice.className = "hover-price";
-    hoverPrice.textContent = model.price;
+    hoverPrice.textContent = priceRange(model);
 
     const hoverCopy = document.createElement("p");
     hoverCopy.className = "hover-copy";
@@ -172,28 +216,24 @@
     title.className = "model-title";
     title.textContent = model.name;
 
-    const hoverHint = document.createElement("span");
-    hoverHint.className = "hover-hint";
-    hoverHint.textContent = "HOVER TO VIEW";
-
-    titleRow.append(title, hoverHint);
+    const variantCount = document.createElement("span");
+    variantCount.className = "hover-hint version-count";
+    variantCount.textContent = `${model.variants.length} VERSIONS`;
+    titleRow.append(title, variantCount);
 
     const meta = document.createElement("div");
     meta.className = "model-meta";
     meta.append(
       makeMeta("车型", model.bodyType),
-      makeMeta("座位", model.seats),
-      makeMeta("CLTC", model.range)
+      makeMeta("座位", `${model.seats} 座`),
+      makeMeta("CLTC", maxRange(model))
     );
 
-    const source = document.createElement("a");
-    source.className = "model-source";
-    source.href = model.sourceUrl;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "图片与参数来源";
+    const action = document.createElement("span");
+    action.className = "model-source model-action";
+    action.textContent = `查看 ${model.variants.length} 个版本`;
 
-    body.append(titleRow, meta, source);
+    body.append(titleRow, meta, action);
     article.append(imageShell, body);
     return article;
   }
@@ -261,15 +301,236 @@
     renderGallery();
   }
 
+  function metric(label, value) {
+    const wrapper = document.createElement("div");
+    const key = document.createElement("span");
+    const content = document.createElement("strong");
+    key.textContent = label;
+    content.textContent = value ?? "—";
+    wrapper.append(key, content);
+    return wrapper;
+  }
+
+  function variantButton(model, item) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "variant-enquire";
+    button.textContent = "咨询此版本";
+    button.addEventListener("click", () => openInquiry(model, item));
+    return button;
+  }
+
+  function renderVariantTable(model) {
+    const table = document.createElement("table");
+    table.className = "variant-table";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>在售版本</th>
+          <th>指导价</th>
+          <th>CLTC 纯电续航</th>
+          <th>电机功率</th>
+          <th>电池容量</th>
+          <th>驱动形式</th>
+          <th>座位数</th>
+          <th>0–100 km/h</th>
+          <th></th>
+        </tr>
+      </thead>
+    `;
+    const tbody = document.createElement("tbody");
+    model.variants.forEach((item) => {
+      const row = document.createElement("tr");
+      const nameCell = document.createElement("th");
+      nameCell.scope = "row";
+      nameCell.textContent = item.name;
+      row.appendChild(nameCell);
+      [
+        `${formatNumber(item.price)} 万`,
+        `${item.range} km`,
+        `${item.power} kW`,
+        `${item.battery} kWh`,
+        item.drive,
+        `${item.seats} 座`,
+        `${item.acceleration} 秒`
+      ].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      const actionCell = document.createElement("td");
+      actionCell.appendChild(variantButton(model, item));
+      row.appendChild(actionCell);
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    variantTableWrap.replaceChildren(table);
+  }
+
+  function renderVariantMobile(model) {
+    variantMobileList.replaceChildren();
+    model.variants.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "variant-card";
+
+      const top = document.createElement("div");
+      top.className = "variant-card-top";
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      const price = document.createElement("strong");
+      price.textContent = `${formatNumber(item.price)} 万`;
+      top.append(title, price);
+
+      const specs = document.createElement("div");
+      specs.className = "variant-card-specs";
+      specs.append(
+        metric("CLTC 纯电续航", `${item.range} km`),
+        metric("电机功率", `${item.power} kW`),
+        metric("电池容量", `${item.battery} kWh`),
+        metric("驱动形式", item.drive),
+        metric("座位数", `${item.seats} 座`),
+        metric("0–100 km/h", `${item.acceleration} 秒`)
+      );
+
+      card.append(top, specs, variantButton(model, item));
+      variantMobileList.appendChild(card);
+    });
+  }
+
+  function renderDetail(model) {
+    const brand = brandById.get(model.brandId);
+    selectedModel = model;
+    document.body.classList.add("detail-open");
+    homeViews.forEach((section) => { section.hidden = true; });
+    detailView.hidden = false;
+    detailView.style.setProperty("--brand-accent", brand.color);
+    detailView.style.setProperty("--brand-accent-rgb", hexToRgb(brand.color));
+
+    document.getElementById("detailBrand").textContent = `${brand.name} / ${brand.englishName}`;
+    document.getElementById("detailName").textContent = model.name;
+    document.getElementById("detailHighlight").textContent = model.highlight;
+    document.getElementById("detailPrice").textContent = priceRange(model);
+    document.getElementById("detailVariantCount").textContent = `${model.variants.length} 个`;
+    document.getElementById("detailImage").src = model.image;
+    document.getElementById("detailImage").alt = model.imageAlt;
+    document.getElementById("detailSource").href = model.sourceUrl;
+
+    const detailMeta = document.getElementById("detailMeta");
+    detailMeta.replaceChildren(
+      metric("车型", model.bodyType),
+      metric("座位", `${model.seats} 座`),
+      metric("动力", model.energy),
+      metric("最高 CLTC", maxRange(model))
+    );
+
+    renderVariantTable(model);
+    renderVariantMobile(model);
+    document.title = `${model.name} · 山西特起来汽车销售服务有限公司`;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function showHome() {
+    selectedModel = null;
+    document.body.classList.remove("detail-open");
+    homeViews.forEach((section) => { section.hidden = false; });
+    detailView.hidden = true;
+    document.title = "EV ATLAS · 山西特起来汽车销售服务有限公司";
+  }
+
+  function handleRoute() {
+    const match = location.hash.match(/^#\/model\/([^/?#]+)$/);
+    const model = match ? modelById.get(decodeURIComponent(match[1])) : null;
+    if (model) {
+      renderDetail(model);
+    } else {
+      showHome();
+    }
+  }
+
+  function openDetail(modelId) {
+    const targetHash = `#/model/${encodeURIComponent(modelId)}`;
+    if (location.hash === targetHash) {
+      renderDetail(modelById.get(modelId));
+    } else {
+      location.hash = targetHash;
+    }
+  }
+
+  function openInquiry(model, item) {
+    selectedModel = model;
+    selectedVariant = item;
+    document.getElementById("inquiryModel").textContent = `${brandById.get(model.brandId).name} · ${model.name}`;
+    document.getElementById("inquiryVariant").textContent = item.name;
+    nameError.textContent = "";
+    phoneError.textContent = "";
+    formSuccess.hidden = true;
+    inquiryForm.reset();
+    if (typeof inquiryDialog.showModal === "function") {
+      inquiryDialog.showModal();
+    } else {
+      inquiryDialog.setAttribute("open", "");
+    }
+    requestAnimationFrame(() => customerName.focus());
+  }
+
+  function closeInquiryDialog() {
+    if (typeof inquiryDialog.close === "function" && inquiryDialog.open) {
+      inquiryDialog.close();
+    } else {
+      inquiryDialog.removeAttribute("open");
+    }
+    inquiryForm.reset();
+    nameError.textContent = "";
+    phoneError.textContent = "";
+    formSuccess.hidden = true;
+    selectedVariant = null;
+  }
+
   heroSearch.addEventListener("input", (event) => updateQuery(event.target.value));
   gallerySearch.addEventListener("input", (event) => updateQuery(event.target.value));
-
   resetFilters.addEventListener("click", () => {
     activeBrand = "all";
     query = "";
     setSearchValue("");
     renderFilters();
     renderGallery();
+  });
+  detailBack.addEventListener("click", () => { location.hash = "#gallery"; });
+  window.addEventListener("hashchange", handleRoute);
+  closeInquiry.addEventListener("click", closeInquiryDialog);
+  inquiryDialog.addEventListener("click", (event) => {
+    if (event.target === inquiryDialog) closeInquiryDialog();
+  });
+  inquiryDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeInquiryDialog();
+  });
+
+  inquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = customerName.value.trim();
+    const phone = customerPhone.value.trim();
+    let valid = true;
+
+    if (name.length < 2 || name.length > 20) {
+      nameError.textContent = "请输入 2–20 个字符的姓名";
+      valid = false;
+    } else {
+      nameError.textContent = "";
+    }
+
+    if (!/^1[3-9]\d{9}$/.test(phone)) {
+      phoneError.textContent = "请输入有效的 11 位中国大陆手机号";
+      valid = false;
+    } else {
+      phoneError.textContent = "";
+    }
+
+    if (!valid) return;
+    inquiryForm.reset();
+    nameError.textContent = "";
+    phoneError.textContent = "";
+    formSuccess.hidden = false;
   });
 
   const heroVisual = document.querySelector(".hero-visual");
@@ -297,7 +558,6 @@
       const bounds = heroVisual.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
       parallaxLayers.forEach((layer) => {
         const depth = Number(layer.dataset.parallaxDepth) || 0;
         layer.style.setProperty("--pointer-x", `${x * depth}px`);
@@ -310,4 +570,9 @@
   createBrandNavigation();
   renderFilters();
   renderGallery();
+  modelCountMetric.textContent = String(models.length).padStart(2, "0");
+  variantCountMetric.textContent = String(
+    models.reduce((total, model) => total + model.variants.length, 0)
+  );
+  handleRoute();
 })();

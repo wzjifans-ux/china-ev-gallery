@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b13">
-  <meta name="description" content="特斯拉、理想、极氪、小鹏、零跑、问界、阿维塔和小米代表性新能源车型展示。">
-  <title>EV ATLAS · 中国新能源汽车品牌图鉴</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="山西特起来汽车销售服务有限公司新能源汽车图鉴，覆盖特斯拉、理想、极氪、小鹏、零跑、问界、阿维塔和小米在售车型与配置版本。">
+  <title>EV ATLAS · 山西特起来汽车销售服务有限公司</title>
+  <link rel="icon" href="./assets/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/brand/company-mark-192.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -14,9 +15,10 @@
   <div class="ambient ambient-b" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="返回顶部">
-      <span class="wordmark-mark">EV</span>
-      <span>ATLAS</span>
+    <a class="wordmark" href="#top" aria-label="山西特起来汽车销售服务有限公司，返回首页">
+      <img class="wordmark-logo" src="./assets/brand/company-mark.png" alt="" width="40" height="40">
+      <span class="wordmark-company">山西特起来</span>
+      <span class="wordmark-atlas">ATLAS</span>
     </a>
     <nav class="header-nav" aria-label="页面导航">
       <a href="#gallery">车型画廊</a>
@@ -26,16 +28,16 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title" data-home-view>
       <div class="hero-copy">
-        <p class="eyebrow">CHINA EV / 2026 COLLECTION</p>
-        <h1 id="hero-title">
-          <span>八种野心，</span>
-          <span class="hero-outline">一条电动地平线。</span>
+        <p class="eyebrow">CHINA EV / 2026 OFFICIAL CATALOG</p>
+        <h1 id="hero-title" class="company-headline">
+          <span>山西特起来</span>
+          <span class="hero-outline">汽车销售服务有限公司</span>
         </h1>
         <p class="hero-lead">
           从智能座舱到家庭空间，从性能轿车到旗舰 MPV，
-          用一组未来主义车型卡片，快速浏览中国新能源汽车品牌阵容。
+          浏览八个新能源汽车品牌的在售车系、配置版本与公开参数。
         </p>
 
         <label class="hero-search" for="hero-search">
@@ -47,8 +49,8 @@
 
         <div class="hero-metrics" aria-label="网站车型统计">
           <div><strong>08</strong><span>品牌势力</span></div>
-          <div><strong>28</strong><span>代表车型</span></div>
-          <div><strong>01</strong><span>电动宇宙</span></div>
+          <div><strong id="modelCountMetric">63</strong><span>在售车系</span></div>
+          <div><strong id="variantCountMetric">153</strong><span>配置版本</span></div>
         </div>
       </div>
 
@@ -107,7 +109,7 @@
       </div>
     </section>
 
-    <section class="marque-section" aria-labelledby="marque-title">
+    <section class="marque-section" aria-labelledby="marque-title" data-home-view>
       <div class="section-kicker">
         <span>BRAND INDEX</span>
         <span id="marque-count">08 MARQUES</span>
@@ -116,7 +118,7 @@
       <div class="marque-rail" id="marqueRail"></div>
     </section>
 
-    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title" data-home-view>
       <div class="section-heading">
         <div>
           <p class="eyebrow">MODEL GALLERY</p>
@@ -142,16 +144,16 @@
       </div>
     </section>
 
-    <section class="manifesto" id="about" aria-labelledby="manifesto-title">
+    <section class="manifesto" id="about" aria-labelledby="manifesto-title" data-home-view>
       <p class="eyebrow">ABOUT THE ATLAS</p>
       <h2 id="manifesto-title">不堆参数，<br>只呈现每款车的性格。</h2>
       <div class="manifesto-copy">
         <p>
-          本站从品牌官网、汽车之家和懂车帝公开页面核对车型，并为每个品牌选取
-          最多 4 款代表车型；资料链不完整的车型会被自动忽略，不拆分配置凑数。
+          本站按品牌官网公开信息整理在售车系与配置版本，数据快照为 2026 年 12 月 6 日。
+          后续不持续同步价格、优惠、版本增减或地区差异。
         </p>
         <p>
-          价格与续航会随年款、配置和地区变化，卡片内容仅作车型概览。
+          价格与参数会随年款、配置和地区变化，本站内容仅作车型概览。
           所有商标、车型名称和图片权利归各自权利人所有。
         </p>
       </div>
@@ -161,13 +163,81 @@
         <span>PUBLIC SOURCES</span>
       </div>
     </section>
+
+    <section class="model-detail" id="modelDetail" aria-labelledby="detailName" hidden>
+      <div class="detail-topbar">
+        <button class="detail-back" id="detailBack" type="button">← 返回车型画廊</button>
+        <span>OFFICIAL CATALOG / 2026.12.06</span>
+      </div>
+
+      <div class="detail-hero">
+        <div class="detail-copy">
+          <p class="eyebrow" id="detailBrand">品牌</p>
+          <h1 id="detailName">车型名称</h1>
+          <p class="detail-highlight" id="detailHighlight"></p>
+          <div class="detail-price-row">
+            <div><span>官方指导价</span><strong id="detailPrice"></strong></div>
+            <div><span>在售版本</span><strong id="detailVariantCount"></strong></div>
+          </div>
+          <div class="detail-meta" id="detailMeta"></div>
+          <a class="detail-source" id="detailSource" href="#" target="_blank" rel="noopener noreferrer">查看品牌官方来源 ↗</a>
+        </div>
+        <div class="detail-visual">
+          <div class="detail-visual-grid" aria-hidden="true"></div>
+          <img id="detailImage" src="" alt="">
+          <span class="detail-visual-tag">LIVE PRODUCT LINE</span>
+        </div>
+      </div>
+
+      <div class="variant-heading">
+        <div>
+          <p class="eyebrow">AVAILABLE TRIMS</p>
+          <h2>在售版本</h2>
+        </div>
+        <p>统一采用品牌当前官方指导价与公开参数，缺失项以“—”显示。</p>
+      </div>
+      <div class="variant-table-wrap" id="variantTableWrap"></div>
+      <div class="variant-mobile-list" id="variantMobileList"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <span>EV ATLAS / CHINA</span>
-    <p>新能源汽车品牌车型展示 · 非商业信息整理</p>
+    <span class="footer-brand">
+      <img src="./assets/brand/company-mark.png" alt="" width="34" height="34">
+      <span>EV ATLAS / 山西特起来</span>
+    </span>
+    <p>山西特起来汽车销售服务有限公司 · 新能源汽车品牌车型展示</p>
     <a href="#top">BACK TO TOP ↑</a>
   </footer>
+
+  <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="inquiryTitle">
+    <form class="inquiry-form" id="inquiryForm" novalidate>
+      <button class="dialog-close" id="closeInquiry" type="button" aria-label="关闭咨询表单">×</button>
+      <p class="eyebrow">TRIM ENQUIRY / DEMO</p>
+      <h2 id="inquiryTitle">咨询此版本</h2>
+      <div class="inquiry-selection">
+        <span id="inquiryModel"></span>
+        <strong id="inquiryVariant"></strong>
+      </div>
+      <p class="demo-notice">
+        当前为网站展示模式：姓名和手机号不会上传、不会保存，销售暂时不会收到信息。
+      </p>
+      <label class="form-field">
+        <span>客户姓名</span>
+        <input id="customerName" name="name" type="text" autocomplete="name" maxlength="20" placeholder="请输入姓名">
+        <small class="field-error" id="nameError"></small>
+      </label>
+      <label class="form-field">
+        <span>手机号码</span>
+        <input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号">
+        <small class="field-error" id="phoneError"></small>
+      </label>
+      <button class="inquiry-submit" type="submit">演示提交</button>
+      <p class="form-success" id="formSuccess" aria-live="polite" hidden>
+        演示提交成功。信息未上传或保存，关闭后即会清空。
+      </p>
+    </form>
+  </dialog>
 
   <script src="./data/models.js"></script>
   <script src="./app.js"></script>

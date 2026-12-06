@@ -298,5 +298,209 @@
     "width": 4000,
     "height": 2250,
     "sourceType": "official"
+  },
+  "lixiang-i6": {
+    "sourceType": "official",
+    "pageUrl": "https://www.lixiang.com/i6",
+    "imageUrl": "https://p.ampmake.com/lilibrary/512874730979212/4c484a19-ddb9-44f1-aaa8-16d6971b74ba.png",
+    "pageTitle": "品牌官方网站"
+  },
+  "lixiang-i8": {
+    "sourceType": "official",
+    "pageUrl": "https://www.lixiang.com/i8",
+    "imageUrl": "https://p.ampmake.com/lilibrary/827912693588255/5f7a2885-4ac4-415a-99b1-2063fc82ef35.png",
+    "pageTitle": "品牌官方网站"
+  },
+  "lixiang-i9": {
+    "sourceType": "official",
+    "pageUrl": "https://www.lixiang.com/i9",
+    "imageUrl": "https://p.ampmake.com/lilibrary/849002485722634/ea8ccdca-a922-4eab-b26c-b921fff8282d.png",
+    "pageTitle": "品牌官方网站"
+  },
+  "lixiang-mega": {
+    "sourceType": "official",
+    "pageUrl": "https://www.lixiang.com/mega",
+    "imageUrl": "https://p.ampmake.com/lilibrary/643053239516107/fb803016-d465-4a1d-a7fa-3b5b650ba0c3.png",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-9x": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/pc%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-9X-3c70039c764e43a2e594f8abbbac96c2.png?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-8x": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-8X-fbdafb0db411bce4c7bb7c8ec7a4bd6d.png?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-001-fr": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/001FR-7158c30314b8eeb76fbbfcf17e971562.png?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-007-gt": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-%C3%A7%C2%84%C2%95%C3%A6%C2%96%C2%B0007gt-1be42d7e777d51b2daf3addf7e60eebc.png?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-x": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/X-b7bd139b4c984a0c7d6269b3b3f9bdc9.png?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "zeekr-009": {
+    "sourceType": "official",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/Pc%C3%A7%C2%AB%C2%AF%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-009-855d54690a9997d4c54fd25963de0783.jpg?x-oss-process=image/format,webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-l05": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/l05.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/10-28/pic_20261028182020_70964.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-p7": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/p7.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/11-25/pic_20261125121140_24698.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-g9l": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/g9l.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/09-14/pic_20260914100338_50038.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-l03": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/l03.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/07-14/pic_20260714173519_27918.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-gx": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/gx.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/05-19/pic_20260519165228_02157.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-g7": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/g7_2026.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/01-07/pic_20260107102446_43475.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xpeng-g9": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaopeng.com/g9_2026.html",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/01-06/pic_20260106210945_22014.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-lafa5": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/Lafa5.html",
+    "imageUrl": "https://lp-website.oss-cn-hangzhou.aliyuncs.com/Leapmotor-Chinese-web/lafa5/pc_new/PC-screen1.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-a10": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/A10.html",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/A10-New/pc/screen3.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-a05": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/A05.html",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/A05-2026/PC/screen8-2.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-b01": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/B01.html",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/2026-new-B01/newPC/screen2.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-d99": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/D99.html",
+    "imageUrl": "https://lp-website.oss-cn-hangzhou.aliyuncs.com/Leapmotor-Chinese-web/d99-new/newPC/screen2.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-d19": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/D19.html",
+    "imageUrl": "https://lp-website.oss-cn-hangzhou.aliyuncs.com/Leapmotor-Chinese-web/d19-new/pc/screen3.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-t03": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/T03-polymerization.html",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/T03-polymerization/PC/screen1.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "leapmotor-c01": {
+    "sourceType": "official",
+    "pageUrl": "https://cn.leapmotor.com/C01-aggregation.html",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/C01-aggregation/gallery-2.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "aito-m6": {
+    "sourceType": "official",
+    "pageUrl": "https://aito.auto/model/m6/",
+    "imageUrl": "https://aito.auto/dam/content/dam/aito/cn/model/m6/images/kv/wenjie-m6-key-vision-2x.webp",
+    "pageTitle": "品牌官方网站"
+  },
+  "avatr-06t": {
+    "sourceType": "official",
+    "pageUrl": "https://www.avatr.com/06T",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car06T/v4/pc/banner.jpg?v=v3",
+    "pageTitle": "品牌官方网站"
+  },
+  "avatr-07l": {
+    "sourceType": "official",
+    "pageUrl": "https://www.avatr.com/07L",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car07L/v3/pc/design-cover.png?width=1440&height=928&v=v4",
+    "pageTitle": "品牌官方网站"
+  },
+  "avatr-011": {
+    "sourceType": "official",
+    "pageUrl": "https://www.avatr.com/011",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car011-v2.2/pc/pc-1-v1.jpg?v=2",
+    "pageTitle": "品牌官方网站"
+  },
+  "avatr-012": {
+    "sourceType": "official",
+    "pageUrl": "https://www.avatr.com/012",
+    "imageUrl": "https://static.avatr.com/pc-website/images/e012/v3/pc/beauty_01.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xiaomi-n70": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaomiev.com/",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n70.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "xiaomi-n90-max": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaomiev.com/",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n90.png",
+    "pageTitle": "品牌官方网站"
+  },
+  "xiaomi-n90-max-explorer": {
+    "sourceType": "official",
+    "pageUrl": "https://www.xiaomiev.com/",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n90maxstudio.jpg",
+    "pageTitle": "品牌官方网站"
+  },
+  "tesla-model-y-l": {
+    "sourceType": "official",
+    "pageUrl": "https://www.tesla.cn/modely-L",
+    "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-Y-L-CN.png",
+    "pageTitle": "品牌官方网站"
   }
 }

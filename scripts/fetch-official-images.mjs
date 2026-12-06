@@ -21,34 +21,67 @@ const sharp = (await import(
 const officialPages = {
   "tesla-model-3": "https://www.tesla.cn/model3",
   "tesla-model-y": "https://www.tesla.cn/modely",
-  "tesla-model-s": "https://www.tesla.cn/models",
-  "tesla-model-x": "https://www.tesla.cn/modelx",
+  "tesla-model-y-l": "https://www.tesla.cn/modely-L",
+  "lixiang-i6": "https://www.lixiang.com/i6",
+  "lixiang-i8": "https://www.lixiang.com/i8",
+  "lixiang-i9": "https://www.lixiang.com/i9",
+  "lixiang-mega": "https://www.lixiang.com/mega",
   "lixiang-l6": "https://www.lixiang.com/l6",
   "lixiang-l8": "https://www.lixiang.com/l8",
   "lixiang-l9": "https://www.lixiang.com/l9",
+  "zeekr-9x": "https://www.zeekrlife.com/",
+  "zeekr-8x": "https://www.zeekrlife.com/",
   "zeekr-001": "https://www.zeekrlife.com/",
+  "zeekr-001-fr": "https://www.zeekrlife.com/",
   "zeekr-007": "https://www.zeekrlife.com/",
+  "zeekr-007-gt": "https://www.zeekrlife.com/",
+  "zeekr-x": "https://www.zeekrlife.com/",
+  "zeekr-009": "https://www.zeekrlife.com/",
+  "zeekr-009-grand": "https://www.zeekrlife.com/",
   "zeekr-7x": "https://www.zeekrlife.com/",
   "zeekr-mix": "https://www.zeekrlife.com/",
+  "xpeng-l05": "https://www.xiaopeng.com/l05.html",
+  "xpeng-p7": "https://www.xiaopeng.com/p7.html",
+  "xpeng-g9l": "https://www.xiaopeng.com/g9l.html",
+  "xpeng-l03": "https://www.xiaopeng.com/l03.html",
+  "xpeng-gx": "https://www.xiaopeng.com/gx.html",
   "xpeng-mona-m03": "https://www.xiaopeng.com/m03.html",
   "xpeng-p7-plus": "https://www.xiaopeng.com/p7_plus_2026.html",
   "xpeng-g6": "https://www.xiaopeng.com/g6_2026.html",
+  "xpeng-g7": "https://www.xiaopeng.com/g7_2026.html",
+  "xpeng-g9": "https://www.xiaopeng.com/g9_2026.html",
   "xpeng-x9": "https://www.xiaopeng.com/x9_2026.html",
+  "leapmotor-lafa5": "https://cn.leapmotor.com/Lafa5.html",
+  "leapmotor-a10": "https://cn.leapmotor.com/A10.html",
+  "leapmotor-a05": "https://cn.leapmotor.com/A05.html",
+  "leapmotor-b01": "https://cn.leapmotor.com/B01.html",
   "leapmotor-b10": "https://cn.leapmotor.com/B10.html",
+  "leapmotor-d99": "https://cn.leapmotor.com/D99.html",
   "leapmotor-c10": "https://cn.leapmotor.com/C10.html",
   "leapmotor-c11": "https://cn.leapmotor.com/C11.html",
   "leapmotor-c16": "https://cn.leapmotor.com/C16.html",
+  "leapmotor-d19": "https://cn.leapmotor.com/D19.html",
+  "leapmotor-t03": "https://cn.leapmotor.com/T03-polymerization.html",
+  "leapmotor-c01": "https://cn.leapmotor.com/C01-aggregation.html",
   "aito-m5": "https://aito.auto/",
+  "aito-m6": "https://aito.auto/model/m6/",
   "aito-m7": "https://aito.auto/",
   "aito-m8": "https://aito.auto/",
   "aito-m9": "https://aito.auto/",
   "avatr-06": "https://www.avatr.com/06",
+  "avatr-06t": "https://www.avatr.com/06T",
   "avatr-07": "https://www.avatr.com/07",
+  "avatr-07l": "https://www.avatr.com/07L",
   "avatr-11": "https://www.avatr.com/11",
   "avatr-12": "https://www.avatr.com/12",
+  "avatr-011": "https://www.avatr.com/011",
+  "avatr-012": "https://www.avatr.com/012",
   "xiaomi-su7": "https://www.xiaomiev.com/su7",
   "xiaomi-su7-ultra": "https://www.xiaomiev.com/ultra",
-  "xiaomi-yu7": "https://www.xiaomiev.com/yu7"
+  "xiaomi-yu7": "https://www.xiaomiev.com/yu7",
+  "xiaomi-n70": "https://www.xiaomiev.com/",
+  "xiaomi-n90-max": "https://www.xiaomiev.com/",
+  "xiaomi-n90-max-explorer": "https://www.xiaomiev.com/"
 };
 
 const directImages = {
@@ -58,17 +91,35 @@ const directImages = {
   "tesla-model-y": {
     imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-Y-CN.png"
   },
-  "tesla-model-s": {
-    imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-S.jpg"
+  "tesla-model-y-l": {
+    imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-Y-L-CN.png"
   },
-  "tesla-model-x": {
-    imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-X.jpg"
+  "zeekr-9x": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/pc%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-9X-3c70039c764e43a2e594f8abbbac96c2.png?x-oss-process=image/format,webp"
+  },
+  "zeekr-8x": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-8X-fbdafb0db411bce4c7bb7c8ec7a4bd6d.png?x-oss-process=image/format,webp"
   },
   "zeekr-001": {
     imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-001-e78e316d491946b9ce0c89f9066e1a49.jpg?x-oss-process=image/format,webp"
   },
   "zeekr-007": {
     imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-%C3%A7%C2%84%C2%95%C3%A6%C2%96%C2%B0007-21677c5dd28a694a40a60c7bc597c80c.png?x-oss-process=image/format,webp"
+  },
+  "zeekr-007-gt": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-%C3%A7%C2%84%C2%95%C3%A6%C2%96%C2%B0007gt-1be42d7e777d51b2daf3addf7e60eebc.png?x-oss-process=image/format,webp"
+  },
+  "zeekr-x": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/X-b7bd139b4c984a0c7d6269b3b3f9bdc9.png?x-oss-process=image/format,webp"
+  },
+  "zeekr-001-fr": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/001FR-7158c30314b8eeb76fbbfcf17e971562.png?x-oss-process=image/format,webp"
+  },
+  "zeekr-009": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/Pc%C3%A7%C2%AB%C2%AF%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-009-855d54690a9997d4c54fd25963de0783.jpg?x-oss-process=image/format,webp"
+  },
+  "zeekr-009-grand": {
+    imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-009%C3%A5%C2%85%C2%89%C2%BE%C3%A8%C2%80%C2%80%C3%A9%C2%87%C2%91%C3%A7%C2%89%C2%88-ae528f1cfe93e78b1e08779d84a726c1.png?x-oss-process=image/format,webp"
   },
   "zeekr-7x": {
     imageUrl: "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/7X-6d4286f836fb3e98debe6d47d33af32e.jpg?x-oss-process=image/format,webp"
@@ -89,7 +140,25 @@ const directImages = {
     imageUrl: "https://aito.auto/dam/content/dam/aito/cn/homepage/main/img/260527/m9-pc.webp"
   },
   "lixiang-l6": {
-    imageUrl: "https://p.ampmake.com/lilibrary/170598206293775/84d13a31-9275-4c6e-bdb7-53f094b6f992.jpg"
+    imageUrl: "https://p.ampmake.com/lilibrary/488896327333821/9dd6d064-f842-4ddc-8ad5-193fe6c735f9.png"
+  },
+  "lixiang-i6": {
+    imageUrl: "https://p.ampmake.com/lilibrary/512874730979212/4c484a19-ddb9-44f1-aaa8-16d6971b74ba.png"
+  },
+  "lixiang-i8": {
+    imageUrl: "https://p.ampmake.com/lilibrary/827912693588255/5f7a2885-4ac4-415a-99b1-2063fc82ef35.png"
+  },
+  "lixiang-i9": {
+    imageUrl: "https://p.ampmake.com/lilibrary/849002485722634/ea8ccdca-a922-4eab-b26c-b921fff8282d.png"
+  },
+  "lixiang-mega": {
+    imageUrl: "https://p.ampmake.com/lilibrary/643053239516107/fb803016-d465-4a1d-a7fa-3b5b650ba0c3.png"
+  },
+  "lixiang-l8": {
+    imageUrl: "https://p.ampmake.com/lilibrary/093366206542954/581f0ee2-acc4-4939-b27c-06147967e75a.png"
+  },
+  "lixiang-l9": {
+    imageUrl: "https://p.ampmake.com/lilibrary/933796666589659/c24095b5-55ab-4e6a-a6c6-387a4590f859.png"
   },
   "leapmotor-c10": {
     imageUrl: "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/C10-NEW/PC/screen1.jpg"
@@ -102,6 +171,15 @@ const directImages = {
   },
   "xiaomi-su7-ultra": {
     imageUrl: "https://s1.xiaomiev.com/activity-outer-assets/0328/images/su7_ultra_20250227/pc/1.jpg"
+  },
+  "xiaomi-n70": {
+    imageUrl: "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n70.jpg"
+  },
+  "xiaomi-n90-max": {
+    imageUrl: "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n90.png"
+  },
+  "xiaomi-n90-max-explorer": {
+    imageUrl: "https://s1.xiaomiev.com/activity-outer-assets/0328/images/n70_20260907/pc/n90maxstudio.jpg"
   }
 };
 

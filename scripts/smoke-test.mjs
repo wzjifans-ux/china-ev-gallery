@@ -35,8 +35,8 @@ await page.goto(pageUrl, { waitUntil: "load" });
 await page.waitForSelector(".model-card");
 
 const initialCards = await page.locator(".model-card").count();
-if (initialCards !== 28) {
-  throw new Error(`Expected 28 cards, found ${initialCards}`);
+if (initialCards !== 63) {
+  throw new Error(`Expected 63 cards, found ${initialCards}`);
 }
 
 await page.evaluate(() => {
@@ -44,18 +44,24 @@ await page.evaluate(() => {
     image.loading = "eager";
   });
 });
+await page.waitForFunction(
+  () => [...document.querySelectorAll(".model-card img")].every((image) => image.complete && image.naturalWidth > 0),
+  null,
+  { timeout: 20000 }
+);
 await page.waitForTimeout(700);
 
 const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y < pageHeight; y += 700) {
   await page.evaluate((top) => window.scrollTo(0, top), y);
-  await page.waitForTimeout(35);
+  await page.waitForTimeout(60);
 }
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(250);
 
 const unloadedImages = await page.evaluate(() =>
   [...document.images]
+    .filter((image) => image.getClientRects().length > 0)
     .filter((image) => image.complete && image.naturalWidth === 0)
     .map((image) => image.src)
 );
@@ -71,8 +77,8 @@ await page.locator("#resetFilters").evaluate((button) => button.click());
 await page.locator(".filter-button[data-brand='zeekr']").click();
 await page.waitForTimeout(120);
 const brandCards = await page.locator(".model-card").count();
-if (brandCards !== 4) {
-  throw new Error(`Zeekr filter should return 4 cards, found ${brandCards}`);
+if (brandCards !== 11) {
+  throw new Error(`Zeekr filter should return 11 cards, found ${brandCards}`);
 }
 
 await page.locator(".filter-button[data-brand='all']").click();
@@ -92,6 +98,70 @@ await page.evaluate(() => {
   });
 });
 await page.waitForTimeout(700);
+
+await page.locator("#model-tesla-model-3").click();
+await page.waitForSelector("#modelDetail:not([hidden])");
+const variantRows = await page.locator(".variant-table tbody tr").count();
+if (variantRows !== 4) {
+  throw new Error(`Tesla Model 3 should have 4 variant rows, found ${variantRows}`);
+}
+await page.screenshot({
+  path: path.join(root, "preview-detail.png"),
+  fullPage: true
+});
+
+let postLoadRequests = 0;
+page.on("request", () => {
+  postLoadRequests += 1;
+});
+await page.locator(".variant-table .variant-enquire").first().click();
+await page.waitForSelector("#inquiryDialog[open]");
+await page.locator("#customerName").fill("测试客户");
+await page.locator("#customerPhone").fill("123");
+await page.locator(".inquiry-submit").click();
+const phoneError = await page.locator("#phoneError").textContent();
+if (!phoneError?.includes("有效")) {
+  throw new Error("Invalid phone number did not produce an error");
+}
+await page.locator("#customerPhone").fill("13800138000");
+await page.locator(".inquiry-submit").click();
+await page.waitForSelector("#formSuccess:not([hidden])");
+await page.screenshot({
+  path: path.join(root, "preview-inquiry.png"),
+  fullPage: false
+});
+const formNetworkRequests = postLoadRequests;
+if (formNetworkRequests !== 0) {
+  throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
+}
+await page.locator("#closeInquiry").click();
+await page.locator("#detailBack").click();
+await page.waitForFunction(() => document.getElementById("modelDetail")?.hidden === true);
+
+await page.evaluate(() => {
+  document.querySelectorAll(".model-card").forEach((card) => card.classList.add("is-visible"));
+  document.querySelectorAll(".model-card img").forEach((image) => { image.loading = "eager"; });
+});
+await page.waitForFunction(
+  () => [...document.querySelectorAll(".model-card img")].every((image) => image.complete && image.naturalWidth > 0),
+  null,
+  { timeout: 20000 }
+);
+const brokenCardImages = await page.locator(".model-card").evaluateAll((cards) =>
+  cards
+    .map((card) => {
+      const image = card.querySelector("img");
+      return {
+        id: card.id,
+        loaded: Boolean(image?.complete && image?.naturalWidth > 0),
+        fallback: Boolean(card.querySelector(".model-image.is-fallback"))
+      };
+    })
+    .filter((item) => !item.loaded || item.fallback)
+);
+if (brokenCardImages.length) {
+  throw new Error(`Broken card images:\n${JSON.stringify(brokenCardImages, null, 2)}`);
+}
 await page.screenshot({
   path: path.join(root, "preview-desktop.png"),
   fullPage: true
@@ -112,7 +182,28 @@ await mobilePage.evaluate(() => {
     image.loading = "eager";
   });
 });
+await mobilePage.waitForFunction(
+  () => [...document.querySelectorAll(".model-card img")].every((image) => image.complete && image.naturalWidth > 0),
+  null,
+  { timeout: 20000 }
+);
 await mobilePage.waitForTimeout(500);
+await mobilePage.locator("#model-tesla-model-3").click();
+await mobilePage.waitForSelector("#modelDetail:not([hidden])");
+const mobileVariantCards = await mobilePage.locator(".variant-card").count();
+if (mobileVariantCards !== 4) {
+  throw new Error(`Tesla Model 3 should have 4 mobile variant cards, found ${mobileVariantCards}`);
+}
+await mobilePage.screenshot({
+  path: path.join(root, "preview-mobile-detail.png"),
+  fullPage: true
+});
+await mobilePage.locator("#detailBack").click();
+await mobilePage.waitForFunction(() => document.getElementById("modelDetail")?.hidden === true);
+await mobilePage.evaluate(() => {
+  document.body.classList.remove("motion-ready");
+});
+await mobilePage.waitForTimeout(200);
 await mobilePage.screenshot({
   path: path.join(root, "preview-mobile.png"),
   fullPage: true
@@ -136,10 +227,13 @@ console.log(
       searchCards,
       brandCards,
       hoverPanelOpacity,
+      variantRows,
+      mobileVariantCards,
+      formNetworkRequests,
       imagesLoaded: true,
       consoleErrors: consoleErrors.length,
       failedRequests: failedRequests.length,
-      screenshots: ["preview-desktop.png", "preview-mobile.png"]
+      screenshots: ["preview-desktop.png", "preview-detail.png", "preview-inquiry.png", "preview-mobile.png", "preview-mobile-detail.png"]
     },
     null,
     2

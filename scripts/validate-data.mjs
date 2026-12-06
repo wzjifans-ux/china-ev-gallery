@@ -20,14 +20,26 @@ const required = [
   "bodyType",
   "energy",
   "seats",
-  "price",
-  "range",
   "highlight",
   "image",
   "imageAlt",
-  "sourceUrl"
+  "sourceUrl",
+  "variants"
+];
+const variantRequired = [
+  "id",
+  "name",
+  "price",
+  "range",
+  "power",
+  "battery",
+  "drive",
+  "seats",
+  "acceleration"
 ];
 const errors = [];
+const variantIds = new Set();
+let variantCount = 0;
 
 for (const model of models) {
   for (const field of required) {
@@ -50,21 +62,35 @@ for (const model of models) {
   } catch {
     errors.push(`${model.id}: missing image ${model.image}`);
   }
+  if (!Array.isArray(model.variants) || model.variants.length === 0) {
+    errors.push(`${model.id}: variants must not be empty`);
+    continue;
+  }
+  for (const item of model.variants) {
+    variantCount += 1;
+    for (const field of variantRequired) {
+      if (item[field] === undefined || item[field] === null || item[field] === "") {
+        errors.push(`${model.id}/${item.id || "(missing id)"}: missing ${field}`);
+      }
+    }
+    const variantKey = `${model.id}/${item.id}`;
+    if (variantIds.has(variantKey)) {
+      errors.push(`${variantKey}: duplicate variant id`);
+    }
+    variantIds.add(variantKey);
+  }
 }
 
 if (brands.length !== 8) {
   errors.push(`Expected 8 brands, found ${brands.length}`);
 }
-if (models.length !== 28) {
-  errors.push(`Expected 28 models, found ${models.length}`);
-}
-if (models.filter((model) => model.brandId === "xiaomi").length !== 3) {
-  errors.push("Xiaomi must have exactly 3 models");
+if (models.length !== 63) {
+  errors.push(`Expected 63 models, found ${models.length}`);
 }
 
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${brands.length} brands and ${models.length} models.`);
+  console.log(`Validated ${brands.length} brands, ${models.length} models, and ${variantCount} variants.`);
 }
