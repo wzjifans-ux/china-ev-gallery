@@ -129,20 +129,6 @@ window.EV_MODELS = [
     sourceUrl: "https://www.lixiang.com/l6"
   },
   {
-    id: "lixiang-l7",
-    brandId: "lixiang",
-    name: "理想 L7",
-    bodyType: "中大型 SUV",
-    energy: "增程",
-    seats: "5 座",
-    price: "30.18–37.98 万",
-    range: "1421 km",
-    highlight: "宽敞五座布局与家庭舒适配置，是理想品牌的主力 SUV。",
-    image: "assets/models/lixiang-l7.webp",
-    imageAlt: "理想 L7 外观",
-    sourceUrl: "https://www.lixiang.com/l7"
-  },
-  {
     id: "lixiang-l8",
     brandId: "lixiang",
     name: "理想 L8",

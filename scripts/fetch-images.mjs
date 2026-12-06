@@ -18,7 +18,6 @@ const models = [
   ["tesla-model-s", "特斯拉 Model S 汽车 外观"],
   ["tesla-model-x", "特斯拉 Model X 汽车 外观"],
   ["lixiang-l6", "理想 L6 汽车 外观"],
-  ["lixiang-l7", "理想 L7 汽车 外观"],
   ["lixiang-l8", "理想 L8 汽车 外观"],
   ["lixiang-l9", "理想 L9 汽车 外观"],
   ["zeekr-001", "极氪 001 汽车 外观"],

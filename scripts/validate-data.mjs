@@ -55,8 +55,8 @@ for (const model of models) {
 if (brands.length !== 8) {
   errors.push(`Expected 8 brands, found ${brands.length}`);
 }
-if (models.length !== 31) {
-  errors.push(`Expected 31 models, found ${models.length}`);
+if (models.length !== 30) {
+  errors.push(`Expected 30 models, found ${models.length}`);
 }
 if (models.filter((model) => model.brandId === "xiaomi").length !== 3) {
   errors.push("Xiaomi must have exactly 3 models");
