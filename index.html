@@ -47,35 +47,63 @@
 
         <div class="hero-metrics" aria-label="网站车型统计">
           <div><strong>08</strong><span>品牌势力</span></div>
-          <div><strong>30</strong><span>代表车型</span></div>
+          <div><strong>28</strong><span>代表车型</span></div>
           <div><strong>01</strong><span>电动宇宙</span></div>
         </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="scanline"></div>
-        <div class="hero-tag hero-tag-a">INTELLIGENCE</div>
-        <div class="hero-tag hero-tag-b">PERFORMANCE</div>
-        <div class="hero-tag hero-tag-c">SPACE</div>
-        <svg class="car-silhouette" viewBox="0 0 820 320" role="presentation">
-          <defs>
-            <linearGradient id="carGlow" x1="0" x2="1">
-              <stop offset="0" stop-color="#3dd6ff"/>
-              <stop offset=".55" stop-color="#bca7ff"/>
-              <stop offset="1" stop-color="#ff9b71"/>
-            </linearGradient>
-          </defs>
-          <path d="M84 203c24-13 70-24 124-32 54-58 117-90 210-94 99-4 185 26 245 84 33 3 58 13 73 31l-15 42-111 10c-15-39-49-60-93-60-46 0-83 23-100 64H303c-16-39-50-61-95-61-46 0-81 23-97 62l-27-6Z" fill="rgba(7,11,19,.94)" stroke="url(#carGlow)" stroke-width="2"/>
-          <path d="M241 168c47-45 104-69 179-72 78-3 147 19 199 64Z" fill="rgba(61,214,255,.09)" stroke="rgba(188,167,255,.6)"/>
-          <path d="M115 208h330m118 0h90" stroke="rgba(61,214,255,.7)" stroke-width="2"/>
-          <circle cx="209" cy="240" r="39" fill="#070b13" stroke="#3dd6ff" stroke-width="4"/>
-          <circle cx="610" cy="242" r="39" fill="#070b13" stroke="#ff9b71" stroke-width="4"/>
-          <circle cx="209" cy="240" r="15" fill="rgba(61,214,255,.2)"/>
-          <circle cx="610" cy="242" r="15" fill="rgba(255,155,113,.2)"/>
-        </svg>
-        <p class="visual-caption">ANGEBOT / FUTURE / MOBILITY</p>
+      <div class="hero-visual" role="img" aria-label="未来科技汽车全息展示">
+        <div class="hero-holo-field" aria-hidden="true">
+          <div class="hero-grid-plane"></div>
+          <div class="hero-aurora"></div>
+          <div class="hero-orbit hero-orbit-a"></div>
+          <div class="hero-orbit hero-orbit-b"></div>
+          <div class="hero-orbit hero-orbit-c"></div>
+          <div class="hero-speed-lines">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="hero-particles">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="hero-car-parallax" data-parallax-depth="15" aria-hidden="true">
+          <div class="hero-car-motion">
+            <span class="hero-car-glow"></span>
+            <picture>
+              <source media="(max-width: 760px)" srcset="./assets/hero/hero-car-mobile.png">
+              <img class="hero-car-photo" src="./assets/hero/hero-car.png" alt="" width="1400" height="591" fetchpriority="high">
+            </picture>
+            <svg class="hero-car-fallback" viewBox="0 0 820 320" role="presentation">
+              <defs>
+                <linearGradient id="carGlow" x1="0" x2="1">
+                  <stop offset="0" stop-color="#3dd6ff"/>
+                  <stop offset=".55" stop-color="#bca7ff"/>
+                  <stop offset="1" stop-color="#ff5d67"/>
+                </linearGradient>
+              </defs>
+              <path d="M84 203c24-13 70-24 124-32 54-58 117-90 210-94 99-4 185 26 245 84 33 3 58 13 73 31l-15 42-111 10c-15-39-49-60-93-60-46 0-83 23-100 64H303c-16-39-50-61-95-61-46 0-81 23-97 62l-27-6Z" fill="rgba(7,11,19,.94)" stroke="url(#carGlow)" stroke-width="2"/>
+              <path d="M241 168c47-45 104-69 179-72 78-3 147 19 199 64Z" fill="rgba(61,214,255,.09)" stroke="rgba(188,167,255,.6)"/>
+              <path d="M115 208h330m118 0h90" stroke="rgba(61,214,255,.7)" stroke-width="2"/>
+              <circle cx="209" cy="240" r="39" fill="#070b13" stroke="#3dd6ff" stroke-width="4"/>
+              <circle cx="610" cy="242" r="39" fill="#070b13" stroke="#ff5d67" stroke-width="4"/>
+            </svg>
+            <span class="hero-car-scan"></span>
+            <span class="hero-car-rim hero-car-rim-front"></span>
+            <span class="hero-car-rim hero-car-rim-rear"></span>
+          </div>
+        </div>
+
+        <div class="hero-hud" data-parallax-depth="25" aria-hidden="true">
+          <div class="hero-tag hero-tag-a"><span>01</span> INTELLIGENCE</div>
+          <div class="hero-tag hero-tag-b"><span>02</span> PERFORMANCE</div>
+          <div class="hero-tag hero-tag-c"><span>03</span> SPACE</div>
+          <span class="hero-bracket hero-bracket-a"></span>
+          <span class="hero-bracket hero-bracket-b"></span>
+          <span class="hero-bracket hero-bracket-c"></span>
+          <span class="hero-bracket hero-bracket-d"></span>
+        </div>
+        <p class="visual-caption" aria-hidden="true">HOLOGRAPHIC PREVIEW / FUTURE / MOTION</p>
       </div>
     </section>
 

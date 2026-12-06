@@ -272,6 +272,41 @@
     renderGallery();
   });
 
+  const heroVisual = document.querySelector(".hero-visual");
+  const heroCarPhoto = document.querySelector(".hero-car-photo");
+  const heroCarParallax = document.querySelector(".hero-car-parallax");
+  const parallaxLayers = heroVisual
+    ? [...heroVisual.querySelectorAll("[data-parallax-depth]")]
+    : [];
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  heroCarPhoto?.addEventListener("error", () => {
+    heroCarParallax?.classList.add("is-fallback");
+  }, { once: true });
+
+  function resetHeroParallax() {
+    parallaxLayers.forEach((layer) => {
+      layer.style.setProperty("--pointer-x", "0px");
+      layer.style.setProperty("--pointer-y", "0px");
+    });
+  }
+
+  if (heroVisual && finePointer.matches && !reducedMotion.matches) {
+    heroVisual.addEventListener("pointermove", (event) => {
+      const bounds = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+      parallaxLayers.forEach((layer) => {
+        const depth = Number(layer.dataset.parallaxDepth) || 0;
+        layer.style.setProperty("--pointer-x", `${x * depth}px`);
+        layer.style.setProperty("--pointer-y", `${y * depth * 0.62}px`);
+      });
+    });
+    heroVisual.addEventListener("pointerleave", resetHeroParallax);
+  }
+
   createBrandNavigation();
   renderFilters();
   renderGallery();

@@ -87,34 +87,6 @@ window.EV_MODELS = [
     sourceUrl: "https://www.tesla.cn/modely"
   },
   {
-    id: "tesla-model-s",
-    brandId: "tesla",
-    name: "Model S",
-    bodyType: "大型轿车",
-    energy: "纯电",
-    seats: "5 座",
-    price: "68.49 万起",
-    range: "715 km",
-    highlight: "长轴距、高性能与标志性的极简科技座舱。",
-    image: "assets/models/tesla-model-s.webp",
-    imageAlt: "特斯拉 Model S 外观",
-    sourceUrl: "https://www.tesla.cn/models"
-  },
-  {
-    id: "tesla-model-x",
-    brandId: "tesla",
-    name: "Model X",
-    bodyType: "中大型 SUV",
-    energy: "纯电",
-    seats: "5–6 座",
-    price: "72.49 万起",
-    range: "700 km",
-    highlight: "鹰翼门、大空间与高性能结合的旗舰纯电 SUV。",
-    image: "assets/models/tesla-model-x.webp",
-    imageAlt: "特斯拉 Model X 外观",
-    sourceUrl: "https://www.tesla.cn/modelx"
-  },
-  {
     id: "lixiang-l6",
     brandId: "lixiang",
     name: "理想 L6",

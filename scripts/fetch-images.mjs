@@ -15,8 +15,6 @@ const sharp = (await import(pathToFileURL(path.join(nodeModules, "sharp", "dist"
 const models = [
   ["tesla-model-3", "特斯拉 Model 3 汽车 外观"],
   ["tesla-model-y", "特斯拉 Model Y 汽车 外观"],
-  ["tesla-model-s", "特斯拉 Model S 汽车 外观"],
-  ["tesla-model-x", "特斯拉 Model X 汽车 外观"],
   ["lixiang-l6", "理想 L6 汽车 外观"],
   ["lixiang-l8", "理想 L8 汽车 外观"],
   ["lixiang-l9", "理想 L9 汽车 外观"],

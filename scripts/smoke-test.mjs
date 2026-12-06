@@ -35,8 +35,8 @@ await page.goto(pageUrl, { waitUntil: "load" });
 await page.waitForSelector(".model-card");
 
 const initialCards = await page.locator(".model-card").count();
-if (initialCards !== 30) {
-  throw new Error(`Expected 30 cards, found ${initialCards}`);
+if (initialCards !== 28) {
+  throw new Error(`Expected 28 cards, found ${initialCards}`);
 }
 
 await page.evaluate(() => {
