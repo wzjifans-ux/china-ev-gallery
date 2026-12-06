@@ -230,10 +230,14 @@
         <small class="field-error" id="phoneError"></small>
       </label>
       <button class="inquiry-submit" type="submit">提交咨询</button>
-      <p class="form-success" id="formSuccess" aria-live="polite" hidden>
-        提交成功
-      </p>
     </form>
+  </dialog>
+
+  <dialog class="success-dialog" id="successDialog" aria-labelledby="successTitle">
+    <div class="success-dialog-content" role="status" aria-live="polite">
+      <span class="success-check" aria-hidden="true">✓</span>
+      <h2 id="successTitle">提交成功</h2>
+    </div>
   </dialog>
 
   <script src="./data/models.js"></script>

@@ -25,7 +25,7 @@
   const customerPhone = document.getElementById("customerPhone");
   const nameError = document.getElementById("nameError");
   const phoneError = document.getElementById("phoneError");
-  const formSuccess = document.getElementById("formSuccess");
+  const successDialog = document.getElementById("successDialog");
   const modelCountMetric = document.getElementById("modelCountMetric");
   const variantCountMetric = document.getElementById("variantCountMetric");
 
@@ -33,7 +33,7 @@
   let query = "";
   let selectedModel = null;
   let selectedVariant = null;
-  let inquiryCloseTimer = null;
+  let successCloseTimer = null;
 
   function hexToRgb(hex) {
     const clean = hex.replace("#", "");
@@ -458,14 +458,14 @@
   }
 
   function openInquiry(model, item) {
-    clearTimeout(inquiryCloseTimer);
+    clearTimeout(successCloseTimer);
+    closeSuccessDialog();
     selectedModel = model;
     selectedVariant = item;
     document.getElementById("inquiryModel").textContent = `${brandById.get(model.brandId).name} · ${model.name}`;
     document.getElementById("inquiryVariant").textContent = item.name;
     nameError.textContent = "";
     phoneError.textContent = "";
-    formSuccess.hidden = true;
     inquiryForm.reset();
     if (typeof inquiryDialog.showModal === "function") {
       inquiryDialog.showModal();
@@ -476,8 +476,6 @@
   }
 
   function closeInquiryDialog() {
-    clearTimeout(inquiryCloseTimer);
-    inquiryCloseTimer = null;
     if (typeof inquiryDialog.close === "function" && inquiryDialog.open) {
       inquiryDialog.close();
     } else {
@@ -486,8 +484,27 @@
     inquiryForm.reset();
     nameError.textContent = "";
     phoneError.textContent = "";
-    formSuccess.hidden = true;
     selectedVariant = null;
+  }
+
+  function closeSuccessDialog() {
+    clearTimeout(successCloseTimer);
+    successCloseTimer = null;
+    if (typeof successDialog.close === "function" && successDialog.open) {
+      successDialog.close();
+    } else {
+      successDialog.removeAttribute("open");
+    }
+  }
+
+  function showSuccessDialog() {
+    closeInquiryDialog();
+    if (typeof successDialog.showModal === "function") {
+      successDialog.showModal();
+    } else {
+      successDialog.setAttribute("open", "");
+    }
+    successCloseTimer = window.setTimeout(closeSuccessDialog, 1000);
   }
 
   heroSearch.addEventListener("input", (event) => updateQuery(event.target.value));
@@ -508,6 +525,10 @@
   inquiryDialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeInquiryDialog();
+  });
+  successDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeSuccessDialog();
   });
 
   inquiryForm.addEventListener("submit", (event) => {
@@ -534,8 +555,7 @@
     inquiryForm.reset();
     nameError.textContent = "";
     phoneError.textContent = "";
-    formSuccess.hidden = false;
-    inquiryCloseTimer = window.setTimeout(closeInquiryDialog, 1000);
+    showSuccessDialog();
   });
 
   const heroVisual = document.querySelector(".hero-visual");

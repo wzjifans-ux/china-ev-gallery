@@ -128,14 +128,17 @@ await page.screenshot({
   path: path.join(root, "preview-inquiry.png"),
   fullPage: false
 });
-const successState = page.waitForSelector("#formSuccess:not([hidden])");
+const successState = page.waitForSelector("#successDialog[open]");
 await page.locator(".inquiry-submit").click();
 await successState;
-const successText = (await page.locator("#formSuccess").textContent())?.trim();
+if (await page.locator("#inquiryDialog").evaluate((dialog) => dialog.open)) {
+  throw new Error("Inquiry form should close before the success dialog appears");
+}
+const successText = (await page.locator("#successTitle").textContent())?.trim();
 if (successText !== "提交成功") {
   throw new Error(`Unexpected success message: ${successText}`);
 }
-const successStyle = await page.locator("#formSuccess").evaluate((element) => {
+const successStyle = await page.locator("#successTitle").evaluate((element) => {
   const style = getComputedStyle(element);
   return {
     fontSize: Number.parseFloat(style.fontSize),
@@ -158,7 +161,7 @@ if (formNetworkRequests !== 0) {
   throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
 }
 const closeWaitStarted = Date.now();
-await page.waitForFunction(() => document.getElementById("inquiryDialog")?.open === false);
+await page.waitForFunction(() => document.getElementById("successDialog")?.open === false);
 const successVisibleFor = Date.now() - closeWaitStarted;
 if (successVisibleFor < 650 || successVisibleFor > 1800) {
   throw new Error(`Unexpected success auto-close duration: ${successVisibleFor}ms`);
