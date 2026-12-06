@@ -135,6 +135,17 @@ const successText = (await page.locator("#formSuccess").textContent())?.trim();
 if (successText !== "提交成功") {
   throw new Error(`Unexpected success message: ${successText}`);
 }
+const successStyle = await page.locator("#formSuccess").evaluate((element) => {
+  const style = getComputedStyle(element);
+  return {
+    fontSize: Number.parseFloat(style.fontSize),
+    color: style.color,
+    fontWeight: Number.parseInt(style.fontWeight, 10)
+  };
+});
+if (successStyle.fontSize < 15 || successStyle.fontWeight < 600) {
+  throw new Error(`Success message is not prominent enough: ${JSON.stringify(successStyle)}`);
+}
 if (await page.locator(".demo-notice").count()) {
   throw new Error("Demo notice should not be displayed");
 }
@@ -142,7 +153,12 @@ const formNetworkRequests = postLoadRequests;
 if (formNetworkRequests !== 0) {
   throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
 }
+const closeWaitStarted = Date.now();
 await page.waitForFunction(() => document.getElementById("inquiryDialog")?.open === false);
+const successVisibleFor = Date.now() - closeWaitStarted;
+if (successVisibleFor < 650 || successVisibleFor > 1800) {
+  throw new Error(`Unexpected success auto-close duration: ${successVisibleFor}ms`);
+}
 await page.locator("#detailBack").click();
 await page.waitForFunction(() => document.getElementById("modelDetail")?.hidden === true);
 

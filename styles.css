@@ -1661,10 +1661,14 @@ body.motion-ready .model-card.is-visible {
 }
 
 .form-success {
-  margin: 14px 0 0;
-  color: #83e6b4;
-  font-size: 0.76rem;
+  margin: 16px 0 0;
+  color: #45e38c;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   line-height: 1.6;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(69, 227, 140, 0.2);
 }
 
 @keyframes haloBreathe {

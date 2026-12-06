@@ -535,7 +535,7 @@
     nameError.textContent = "";
     phoneError.textContent = "";
     formSuccess.hidden = false;
-    inquiryCloseTimer = window.setTimeout(closeInquiryDialog, 450);
+    inquiryCloseTimer = window.setTimeout(closeInquiryDialog, 1000);
   });
 
   const heroVisual = document.querySelector(".hero-visual");
