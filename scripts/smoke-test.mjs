@@ -124,8 +124,13 @@ if (!phoneError?.includes("有效")) {
   throw new Error("Invalid phone number did not produce an error");
 }
 await page.locator("#customerPhone").fill("13800138000");
+await page.screenshot({
+  path: path.join(root, "preview-inquiry.png"),
+  fullPage: false
+});
+const successState = page.waitForSelector("#formSuccess:not([hidden])");
 await page.locator(".inquiry-submit").click();
-await page.waitForSelector("#formSuccess:not([hidden])");
+await successState;
 const successText = (await page.locator("#formSuccess").textContent())?.trim();
 if (successText !== "提交成功") {
   throw new Error(`Unexpected success message: ${successText}`);
@@ -133,10 +138,6 @@ if (successText !== "提交成功") {
 if (await page.locator(".demo-notice").count()) {
   throw new Error("Demo notice should not be displayed");
 }
-await page.screenshot({
-  path: path.join(root, "preview-inquiry.png"),
-  fullPage: false
-});
 const formNetworkRequests = postLoadRequests;
 if (formNetworkRequests !== 0) {
   throw new Error(`Lead form should not make network requests, found ${formNetworkRequests}`);
