@@ -1,0 +1,27 @@
+# EV ATLAS
+
+中国新能源汽车品牌代表车型展示网站，覆盖特斯拉、理想、极氪、小鹏、零跑、问界、阿维塔和小米共 31 款车型。
+
+## 本地预览
+
+直接打开 `index.html`，或在本目录运行任意静态文件服务器。
+
+## 数据维护
+
+- 品牌与车型数据位于 `data/models.js`。
+- 车型图片位于 `assets/models`，统一裁切为 1200×675 WebP。
+- 31 款车型中有 30 款采用品牌官网图片；理想 L7 因官网无独立在售页使用公开车型图片。
+- 图片官网地址和检索记录保存在 `assets/models/sources.json`。
+- 价格和续航会随年款、配置与地区变化，网站仅展示公开资料快照。
+
+## 检查
+
+使用 Node.js 运行：
+
+```powershell
+node scripts/validate-data.mjs
+```
+
+## 发布
+
+项目为纯静态站点，可直接发布到 Cloudflare Pages、GitHub Pages 或其他静态托管服务。

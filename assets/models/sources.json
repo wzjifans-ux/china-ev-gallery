@@ -1,0 +1,311 @@
+{
+  "tesla-model-3": {
+    "query": "特斯拉 Model 3 汽车 外观",
+    "title": "<strong>特斯拉model3</strong>作为中型豪华电动轿车,外观简约大方,内饰科技豪华.",
+    "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-3-APAC-LHD.jpg",
+    "pageUrl": "https://www.tesla.cn/model3",
+    "pageTitle": "品牌官方网站",
+    "width": 1920,
+    "height": 1280,
+    "sourceType": "official"
+  },
+  "tesla-model-y": {
+    "query": "特斯拉 Model Y 汽车 外观",
+    "title": "18.99万的<strong>特斯拉model</strong> y狠砍配置,是良心降价还是套路缩水?",
+    "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-Y-CN.png",
+    "pageUrl": "https://www.tesla.cn/modely",
+    "pageTitle": "品牌官方网站",
+    "width": 3840,
+    "height": 2703,
+    "sourceType": "official"
+  },
+  "tesla-model-s": {
+    "query": "特斯拉 Model S 汽车 外观",
+    "title": "全新和二手电动车 | <strong>特斯拉</strong>中国 - tesla",
+    "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-S.jpg",
+    "pageUrl": "https://www.tesla.cn/models",
+    "pageTitle": "品牌官方网站",
+    "width": 1440,
+    "height": 874,
+    "sourceType": "official"
+  },
+  "tesla-model-x": {
+    "query": "特斯拉 Model X 汽车 外观",
+    "title": "<strong>特斯拉</strong> model x plaid:金钱能买到的最快的三排 suv",
+    "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto,w_1600,c_scale/dpr_1.0/Mega-Menu-Vehicles-Model-X.jpg",
+    "pageUrl": "https://www.tesla.cn/modelx",
+    "pageTitle": "品牌官方网站",
+    "width": 1920,
+    "height": 1080,
+    "sourceType": "official"
+  },
+  "lixiang-l6": {
+    "query": "理想 L6 汽车 外观",
+    "title": "当前位置:>网通社<strong>汽车</strong>>厂商要闻>全新理想l6上市>外观设计延续家族",
+    "imageUrl": "https://p.ampmake.com/lilibrary/170598206293775/84d13a31-9275-4c6e-bdb7-53f094b6f992.jpg",
+    "pageUrl": "https://www.lixiang.com/l6",
+    "pageTitle": "品牌官方网站",
+    "width": 1200,
+    "height": 800,
+    "sourceType": "official"
+  },
+  "lixiang-l7": {
+    "query": "理想 L7 汽车 外观",
+    "title": "只有彩电冰箱大沙发没有技术护城池?没技术是对<strong>理想汽车</strong>最大的误解!",
+    "imageUrl": "https://pic.rmb.bdstatic.com/bjh/251217/dump/142f31219e077d406d884587c0c9abb2.jpeg",
+    "pageUrl": "baijiahao.baidu.com",
+    "pageTitle": "只有彩电冰箱大沙发没有技术护城池?没技术是对<strong>理想汽车</strong>最大的误解!",
+    "width": 2400,
+    "height": 1600
+  },
+  "lixiang-l8": {
+    "query": "理想 L8 汽车 外观",
+    "title": "<strong>理想l8</strong>:家庭用户的理想选择 理想汽车推出了一款中大型增程式电动suv",
+    "imageUrl": "https://p.ampmake.com/lilibrary/208456237579227/5f482aa0-78e7-45ad-8fdb-0311c89263e5.jpg",
+    "pageUrl": "https://www.lixiang.com/l8",
+    "pageTitle": "品牌官方网站",
+    "width": 1080,
+    "height": 787,
+    "sourceType": "official"
+  },
+  "lixiang-l9": {
+    "query": "理想 L9 汽车 外观",
+    "title": "群车友会<strong>理想l9</strong>车友组织俱乐部理想l9微信群欢迎加入_搜狐汽车_搜狐网",
+    "imageUrl": "https://p.ampmake.com/lilibrary/580931974431501/c943ee63-81db-4d3c-9598-dbeca670df71.jpg",
+    "pageUrl": "https://www.lixiang.com/l9",
+    "pageTitle": "品牌官方网站",
+    "width": 4464,
+    "height": 2976,
+    "sourceType": "official"
+  },
+  "zeekr-001": {
+    "query": "极氪 001 汽车 外观",
+    "title": "9万元起!<strong>极氪</strong> zeekr 001 2025款 正式上市_搜狐汽车_搜狐网",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-001-e78e316d491946b9ce0c89f9066e1a49.jpg?x-oss-process=image/format,webp",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "pageTitle": "品牌官方网站",
+    "width": 3965,
+    "height": 2643,
+    "sourceType": "official"
+  },
+  "zeekr-007": {
+    "query": "极氪 007 整车 外景 官方",
+    "title": "极氪<strong>007</strong>黑色实拍,蚌壳机盖加车尾宽肩膀设计实车效果特别好,但这车要",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/%C3%A5%C2%85%C2%A8%C3%A7%C2%B3%C2%BB%C3%A8%C2%BD%C2%A6%C3%A5%C2%9E%C2%8B-%C3%A7%C2%84%C2%95%C3%A6%C2%96%C2%B0007-21677c5dd28a694a40a60c7bc597c80c.png?x-oss-process=image/format,webp",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "pageTitle": "品牌官方网站",
+    "width": 4032,
+    "height": 2268,
+    "sourceType": "official"
+  },
+  "zeekr-7x": {
+    "query": "极氪 7X 汽车 外观",
+    "title": "登录/注册 xinhe sun ​ <strong>汽车</strong>行业等 5个话题下的优秀答主 极氪7x",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/7X-6d4286f836fb3e98debe6d47d33af32e.jpg?x-oss-process=image/format,webp",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "pageTitle": "品牌官方网站",
+    "width": 2400,
+    "height": 1600,
+    "sourceType": "official"
+  },
+  "zeekr-mix": {
+    "query": "极氪 MIX 汽车 外观",
+    "title": "<strong>极氪</strong>推出一款\"完美奶爸车\",试驾了一圈后,连5岁的儿子都想要",
+    "imageUrl": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1732771792090/MIX-6a5b54c0f07cb82eb15b14156e1e3f55.png?x-oss-process=image/format,webp",
+    "pageUrl": "https://www.zeekrlife.com/",
+    "pageTitle": "品牌官方网站",
+    "width": 4000,
+    "height": 2250,
+    "sourceType": "official"
+  },
+  "xpeng-mona-m03": {
+    "query": "小鹏 MONA M03 整车 外景 官方",
+    "title": "<strong>小鹏</strong> mona m03 正式上市,还有一颗自研智驾芯片_搜狐汽车_搜狐网",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/08-18/pic_20260818180251_76099.jpg",
+    "pageUrl": "https://www.xiaopeng.com/m03.html",
+    "pageTitle": "品牌官方网站",
+    "width": 5000,
+    "height": 3358,
+    "sourceType": "official"
+  },
+  "xpeng-p7-plus": {
+    "query": "小鹏 P7+ 汽车 外观",
+    "title": "分享一组<strong>小鹏p7 </strong>限定版美图,星阙哑光灰很高级,想了解一下哪些鹏友定",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/01-05/pic_20260105210201_95393.jpg",
+    "pageUrl": "https://www.xiaopeng.com/p7_plus_2026.html",
+    "pageTitle": "品牌官方网站",
+    "width": 5442,
+    "height": 3633,
+    "sourceType": "official"
+  },
+  "xpeng-x9": {
+    "query": "小鹏 X9 汽车 外观",
+    "title": "98万 <strong>小鹏x9</strong>新增的610长续航 max版性价比如何?值得买吗?",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/02-27/pic_20260227135454_26341.jpg",
+    "pageUrl": "https://www.xiaopeng.com/x9_2026.html",
+    "pageTitle": "品牌官方网站",
+    "width": 4464,
+    "height": 2976,
+    "sourceType": "official"
+  },
+  "leapmotor-b10": {
+    "query": "零跑 B10 汽车 外观",
+    "title": "<strong>零跑b10</strong>海狮05银河e5比亚迪元plus内饰方面,四款车型都不约而同使用了",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/2026-new-B10/newPC/screen2.jpg",
+    "pageUrl": "https://cn.leapmotor.com/B10.html",
+    "pageTitle": "品牌官方网站",
+    "width": 4736,
+    "height": 3157,
+    "sourceType": "official"
+  },
+  "leapmotor-c10": {
+    "query": "零跑 C10 汽车 外观",
+    "title": "深度解读<strong>零跑</strong>c10增程版:家庭用车的均衡新范式_搜狐汽车_搜狐网",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/C10-NEW/PC/screen1.jpg",
+    "pageUrl": "https://cn.leapmotor.com/C10.html",
+    "pageTitle": "品牌官方网站",
+    "width": 4464,
+    "height": 2976,
+    "sourceType": "official"
+  },
+  "leapmotor-c11": {
+    "query": "零跑 C11 汽车 外观",
+    "title": "<strong>零跑c11</strong>",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/C11-NEW/PC/screen1.jpg",
+    "pageUrl": "https://cn.leapmotor.com/C11.html",
+    "pageTitle": "品牌官方网站",
+    "width": 9449,
+    "height": 5315,
+    "sourceType": "official"
+  },
+  "leapmotor-c16": {
+    "query": "零跑 C16 汽车 外观",
+    "title": "上市不到4个月交付破2万台,<strong>零跑c16</strong>各方面真实表现怎么样?",
+    "imageUrl": "https://lp-website-oss-static.leapmotor.com/Leapmotor-Chinese-web/C16-New/PC/screen1.jpg",
+    "pageUrl": "https://cn.leapmotor.com/C16.html",
+    "pageTitle": "品牌官方网站",
+    "width": 5000,
+    "height": 2813,
+    "sourceType": "official"
+  },
+  "aito-m5": {
+    "query": "问界 M5 2025 整车 外观 官方",
+    "title": "<strong>2025</strong>款问界m5 ultra实车!预售23.8万起,新增两种车色,智驾升级",
+    "imageUrl": "https://aito.auto/dam/content/dam/aito/cn/homepage/main/img/250319/m5-new-pc.jpg",
+    "pageUrl": "https://aito.auto/",
+    "pageTitle": "品牌官方网站",
+    "width": 1200,
+    "height": 883,
+    "sourceType": "official"
+  },
+  "aito-m7": {
+    "query": "问界 M7 汽车 外观",
+    "title": "<strong>问界m7</strong>,我认为应该同价位没啥对手了.产",
+    "imageUrl": "https://aito.auto/dam/content/dam/aito/cn/homepage/main/img/250918/m7-new-pc.jpg",
+    "pageUrl": "https://aito.auto/",
+    "pageTitle": "品牌官方网站",
+    "width": 3862,
+    "height": 2172,
+    "sourceType": "official"
+  },
+  "aito-m8": {
+    "query": "问界 M8 汽车 外观",
+    "title": "给大家看一下<strong>问界</strong> m8 暖云白的颜值的 车身映出玉龙雪山的倒影,美的让",
+    "imageUrl": "https://aito.auto/dam/content/dam/aito/cn/homepage/main/img/261127/m8-new-pc.webp",
+    "pageUrl": "https://aito.auto/",
+    "pageTitle": "品牌官方网站",
+    "width": 6879,
+    "height": 4586,
+    "sourceType": "official"
+  },
+  "aito-m9": {
+    "query": "问界 M9 汽车 外观",
+    "title": "<strong>问界m9</strong> 车衣 vs 改色膜,为什么不少车主第一步会选车衣?",
+    "imageUrl": "https://aito.auto/dam/content/dam/aito/cn/homepage/main/img/260527/m9-pc.webp",
+    "pageUrl": "https://aito.auto/",
+    "pageTitle": "品牌官方网站",
+    "width": 6000,
+    "height": 4000,
+    "sourceType": "official"
+  },
+  "avatr-06": {
+    "query": "阿维塔 06 汽车 外观",
+    "title": "华为\"送分题\"变\"送命题\"?",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car06/v5/pc/color_01.png",
+    "pageUrl": "https://www.avatr.com/06",
+    "pageTitle": "品牌官方网站",
+    "width": 2866,
+    "height": 2047,
+    "sourceType": "official"
+  },
+  "avatr-07": {
+    "query": "阿维塔 07 汽车 外观",
+    "title": "阿维塔<strong>07</strong>",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car07/v1/pc/KV_07.jpg",
+    "pageUrl": "https://www.avatr.com/07",
+    "pageTitle": "品牌官方网站",
+    "width": 8048,
+    "height": 4527,
+    "sourceType": "official"
+  },
+  "avatr-11": {
+    "query": "阿维塔 11 汽车 外观",
+    "title": "<strong>阿维塔11</strong>增程版上市,售价27.99万元起_搜狐汽车_搜狐网",
+    "imageUrl": "https://static.avatr.com/pc-website/images/reev11/v1/pc/design-head.jpg",
+    "pageUrl": "https://www.avatr.com/11",
+    "pageTitle": "品牌官方网站",
+    "width": 8192,
+    "height": 5120,
+    "sourceType": "official"
+  },
+  "avatr-12": {
+    "query": "阿维塔 12 汽车 外观",
+    "title": "2026年养一台阿维塔<strong>12</strong>,要花多少钱?_搜狐汽车_搜狐网",
+    "imageUrl": "https://static.avatr.com/pc-website/images/car12/v5/pc/banner-svp.jpg?v=v7",
+    "pageUrl": "https://www.avatr.com/12",
+    "pageTitle": "品牌官方网站",
+    "width": 2560,
+    "height": 1441,
+    "sourceType": "official"
+  },
+  "xiaomi-su7": {
+    "query": "小米 SU7 整车 外景 官方",
+    "title": "<strong>小米</strong>汽车又\"卷\"新专利,底盘灯光也能整活儿了?",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/su7_20260319/pc/0-1_1.jpg",
+    "pageUrl": "https://www.xiaomiev.com/su7",
+    "pageTitle": "品牌官方网站",
+    "width": 4480,
+    "height": 2520,
+    "sourceType": "official"
+  },
+  "xiaomi-su7-ultra": {
+    "query": "小米 SU7 Ultra 汽车 外观",
+    "title": "<strong>小米su7</strong> ultra真车实拍,帅吗",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/su7_ultra_20250227/pc/1.jpg",
+    "pageUrl": "https://www.xiaomiev.com/ultra",
+    "pageTitle": "品牌官方网站",
+    "width": 7008,
+    "height": 4672,
+    "sourceType": "official"
+  },
+  "xiaomi-yu7": {
+    "query": "小米 YU7 汽车 外观",
+    "title": "<strong>小米yu7</strong>,妥妥的颜值担当!",
+    "imageUrl": "https://s1.xiaomiev.com/activity-outer-assets/0328/images/yu7_20260521/pc/1.jpg?x-fds-process=image/resize,f_webp,q_100",
+    "pageUrl": "https://www.xiaomiev.com/yu7",
+    "pageTitle": "品牌官方网站",
+    "width": 4032,
+    "height": 2268,
+    "sourceType": "official"
+  },
+  "xpeng-g6": {
+    "query": "小鹏 G6 汽车 外观",
+    "title": "刘三好 的想法: 2025款<strong>小鹏g6</strong>在外观上进行了多项调整,前脸采用了全新",
+    "imageUrl": "https://xps01.xiaopeng.com/cms/material/pic/2026/03-03/pic_20260303144055_70303.jpg",
+    "pageUrl": "https://www.xiaopeng.com/g6_2026.html",
+    "pageTitle": "品牌官方网站",
+    "width": 4000,
+    "height": 2250,
+    "sourceType": "official"
+  }
+}
