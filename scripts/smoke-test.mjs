@@ -30,7 +30,7 @@ page.on("requestfailed", (request) => {
   failedRequests.push(`${request.url()} :: ${request.failure()?.errorText}`);
 });
 
-const pageUrl = pathToFileURL(path.join(root, "index.html")).href;
+const pageUrl = process.env.TARGET_URL || pathToFileURL(path.join(root, "index.html")).href;
 await page.goto(pageUrl, { waitUntil: "load" });
 await page.waitForSelector(".model-card");
 
